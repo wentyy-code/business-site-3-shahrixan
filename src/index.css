@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0; background: #F7F0E6; }
+
+::selection { background: #D79A4A; color: #2A1A13; }
+
+.ornament {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(142, 53, 36, 0.13) 0 2px, transparent 2px 18px),
+    repeating-linear-gradient(-45deg, rgba(142, 53, 36, 0.13) 0 2px, transparent 2px 18px);
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-up.up { opacity: 1; transform: none; }
+
+.marquee {
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover { animation-play-state: paused; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.333%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .slide-up { opacity: 1; transform: none; transition: none; }
+  .marquee { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
